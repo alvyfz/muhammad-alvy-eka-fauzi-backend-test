@@ -1,0 +1,1 @@
+SELECT DISTINCT m.id as id_murid,m.name as name, p.status as pendidikan_terakhir, m.time_create as time_create, p.time_create as time_create FROM `murid` as m  join pendidikan as p on m.id = p.id_murid WHERE p.time_create in (SELECT max(pd.time_create) from pendidikan as pd where pd.id_murid = m.id);
